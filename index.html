@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AuraBloom | Luxury Doorstep Beauty Services</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #121214;
+      --bg-card: #1a1a1e;
+      --bg-reply: #222227;
+      --accent-gold: #d4af37;
+      --text-pure: #ffffff;
+      --text-muted: #a0a0aa;
+      --border-color: #2a2a30;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-pure);
+      line-height: 1.6;
+    }
+    header {
+      padding: 1.5rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(18, 18, 20, 0.95);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    .brand-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-pure);
+      text-decoration: none;
+    }
+    .brand-logo span { color: var(--accent-gold); }
+    .hero {
+      padding: 6rem 8% 4rem 8%;
+      text-align: center;
+      background: radial-gradient(circle at center, #1f1a24 0%, var(--bg-main) 70%);
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2.5rem auto;
+    }
+    .feedback-container { max-width: 750px; margin: 0 auto; padding: 2rem 20px 6rem 20px; }
+    .review-input-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 3rem;
+    }
+    .form-field label {
+      display: block; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;
+    }
+    .form-field input, .form-field select, .form-field textarea {
+      width: 100%; background: var(--bg-main); border: 1px solid var(--border-color); padding: 12px; color: var(--text-pure); border-radius: 6px; margin-bottom: 1rem;
+    }
+    .submit-review-btn {
+      width: 100%; background: var(--accent-gold); color: var(--bg-main); border: none; padding: 14px; font-weight: 600; text-transform: uppercase; border-radius: 6px; cursor: pointer;
+    }
+    .reviews-feed-stack { display: flex; flex-direction: column; gap: 2rem; }
+    .google-style-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 2rem; }
+    .card-top-identity { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+    .avatar-circle { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600; color: #fff; }
+    .profile-name { font-weight: 500; color: var(--text-pure); }
+    .review-count-sub { font-size: 0.8rem; color: var(--text-muted); display: block; }
+    .rating-row-line { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; }
+    .gold-star-rating { color: #f39c12; }
+    .time-badge-stamp { font-size: 0.85rem; color: var(--text-muted); }
+    .new-tag { background: #2a2a35; color: #a5a5ff; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; }
+    .actual-review-body { color: #e2e2e8; margin-bottom: 1.5rem; }
+    .nested-owner-response { background: var(--bg-reply); border-left: 3px solid var(--accent-gold); border-radius: 12px; padding: 1.5rem; margin-top: 1rem; }
+    .owner-identity-line { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; font-size: 0.9rem; }
+    .owner-avatar { width: 24px; height: 24px; border-radius: 50%; background: var(--accent-gold); color: var(--bg-main); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.75rem; }
+    .owner-title-label { font-weight: 500; }
+    .owner-time-stamp { color: var(--text-muted); }
+    .personalized-salutation { font-weight: 500; margin-bottom: 0.5rem; }
+    .owner-reply-body { color: var(--text-muted); font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="#" class="brand-logo">AURA<span>BLOOM</span></a>
+  </header>
+  <section class="hero">
+    <h1>Experience Premium Salon Care</h1>
+    <p>Luxury beauty, hair treatments, and bridal makeovers executed flawlessly at your doorstep.</p>
+  </section>
+  <section class="feedback-container">
+    <div class="review-input-box">
+      <form id="clientReviewForm">
+        <div class="form-field">
+          <label>Your Full Name</label>
+          <input type="text" id="fullName" required>
+        </div>
+        <div class="form-field">
+          <label>Experience Score</label>
+          <select id="ratingValue">
+            <option value="5">⭐⭐⭐⭐⭐ (5/5)</option>
+            <option value="4">⭐⭐⭐⭐ (4/5)</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label>Your Message</label>
+          <textarea id="reviewMessage" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="submit-review-btn">Post Live Review</button>
+      </form>
+    </div>
+    <div class="reviews-feed-stack" id="feedHook">
+      <div class="google-style-card">
+        <div class="card-top-identity">
+          <div class="avatar-circle" style="background-color: #e06666;">M</div>
+          <div><span class="profile-name">MALABIKA ADHIKARY</span><span class="review-count-sub">2 reviews</span></div>
+        </div>
+        <div class="rating-row-line"><span class="gold-star-rating">⭐⭐⭐⭐⭐</span><span class="time-badge-stamp">3 weeks ago</span> <span class="new-tag">New</span></div>
+        <p class="actual-review-body">Hi I am Malabika Adhikary i am a student of AuraBloom institute my experience here is very good the faculty here teaches us a lot.</p>
+        <div class="nested-owner-response">
+          <div class="owner-identity-line"><div class="owner-avatar">A</div><span class="owner-title-label">AuraBloom Luxury - Doorstep Services</span><span class="owner-time-stamp">3 weeks ago</span></div>
+          <div class="personalized-salutation">Hi MALABIKA ADHIKARY,</div>
+          <p class="owner-reply-body">Thank you for your kind words. We are absolutely thrilled to hear that you had a wonderful training and beauty experience with AuraBloom. Our team strives to provide the highest standards of beauty education. Team AuraBloom.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.getElementById('clientReviewForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const rating = document.getElementById('ratingValue').value;
+      const msg = document.getElementById('reviewMessage').value.trim();
+      const initials = name.charAt(0).toUpperCase();
+      let reply = `Thank you so much for your kind words! We are absolutely thrilled to hear that you had a wonderful experience with us. Our team at AuraBloom strives to provide the best premium beauty care. Team AuraBloom.`;
+      const card = document.createElement('div');
+      card.className = 'google-style-card';
+      card.innerHTML = `
+        <div class="card-top-identity">
+          <div class="avatar-circle" style="background-color: #674ea7;">${initials}</div>
+          <div><span class="profile-name">${name}</span><span class="review-count-sub">1 review</span></div>
+        </div>
+        <div class="rating-row-line"><span class="gold-star-rating">${'⭐'.repeat(rating)}</span><span class="time-badge-stamp">Just now</span> <span class="new-tag">New</span></div>
+        <p class="actual-review-body">${msg}</p>
+        <div class="nested-owner-response">
+          <div class="owner-identity-line"><div class="owner-avatar">A</div><span class="owner-title-label">AuraBloom Luxury - Doorstep Services</span><span class="owner-time-stamp">Just now</span></div>
+          <div class="personalized-salutation">Hi ${name},</div>
+          <p class="owner-reply-body">${reply}</p>
+        </div>`;
+      const feed = document.getElementById('feedHook');
+      feed.insertBefore(card, feed.firstChild);
+      document.getElementById('clientReviewForm').reset();
+    });
+  </script>
+</body>
+</html>
